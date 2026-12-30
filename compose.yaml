@@ -1,0 +1,15 @@
+services:
+  mcp:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile
+    init: true
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      GARMIN_AGENT_STATE: /state
+    volumes:
+      - garmin-state:/state
+
+volumes:
+  garmin-state:

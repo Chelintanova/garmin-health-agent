@@ -1,0 +1,25 @@
+[Unit]
+Description=Garmin Health Agent MCP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=garmin-mcp
+Group=garmin-mcp
+WorkingDirectory=/opt/garmin-health-agent
+EnvironmentFile=/etc/garmin-health-agent/mcp.env
+Environment=GARMIN_TOKEN_CACHE=/var/lib/garmin-health-agent/garmin-token.json
+StateDirectory=garmin-health-agent
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/garmin-health-agent/.venv/bin/python -B mcp_server.py --public --mode garmin
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

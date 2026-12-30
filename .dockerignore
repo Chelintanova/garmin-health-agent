@@ -1,0 +1,15 @@
+**
+!requirements.txt
+!agent.py
+!mcp_server.py
+!deploy/
+!deploy/docker/
+!deploy/docker/Dockerfile
+!garmin_health_agent/
+!garmin_health_agent/*.py
+!garmin_health_agent/mcp/
+!garmin_health_agent/mcp/*.py
+!tests/
+!tests/fake_garmin.py
+!tests/test_core.py
+!tests/test_integration.py

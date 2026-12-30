@@ -1,0 +1,9 @@
+[project]
+name = "garmin-health-python-private"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = []
+[dependency-groups]
+dev = ["workers-py"]
+[tool.uv]
+package = false

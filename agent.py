@@ -1,0 +1,6 @@
+"""Run the existing Garmin CLI."""
+
+from garmin_health_agent.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

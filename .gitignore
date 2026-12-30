@@ -1,0 +1,27 @@
+# Private runtime information
+.secrets/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*token*.json
+data/
+reports/
+*.sqlite*
+*.log
+
+# Generated files and local configuration
+.venv/
+.venv-workers/
+.worker-stage/
+.wrangler/
+.cloudflare-demo/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.DS_Store
