@@ -64,3 +64,15 @@ uv run --frozen python agent.py --check
 ## 8. Бесплатные лимиты (сведения проверены 30 декабря 2026 г.)
 
 На Workers Free: до 100 000 входящих вызовов в день, 10 мс CPU на выполнение (ожидание сети не входит в CPU), до 50 subrequests на вызов, 128 МБ памяти. Workers KV Free: 100 000 чтений и 1 000 записей разных ключей за сутки, 1 ГБ хранения. Paid начинается с 5 USD/месяц; переход запрещён для этого проекта без отдельного согласия. Два отчёта в сутки не гарантируют соблюдение CPU-лимита: Python/WASM надо измерить на приватном staging, fallback на TS сохраняется. Если лимит мешает, улучшаем код, а не повышаем тариф. Сводки ChatGPT зависят от поддерживаемого аккаунтом расписания и имеющегося плана; новый платный API OpenAI не нужен. Источники: [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/), [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [KV limits](https://developers.cloudflare.com/kv/platform/limits/).
+
+### Если pywrangler не собирается на Windows
+
+При сборке Python Worker на Windows возможна ошибка Pyodide/uv `ModuleNotFoundError: No module named 'python'`. Для рабочего развёртывания использована подготовленная в Linux папка `.worker-stage` с зависимостями в `python_modules` (официальный формат Python Workers). Перед переносом исключите `.venv`, `.wrangler`, ключи и данные. В каталоге с `wrangler.toml`, `src/` и `python_modules/` выполните:
+
+```powershell
+npx --yes wrangler@4.177.0 deploy --dry-run
+# только если проверка успешна и Worker остаётся приватным:
+npx --yes wrangler@4.177.0 deploy
+```
+
+Проверьте `workers_dev=false`, `preview_urls=false`, отсутствие публичных routes и отключённые логи; развёртывайте через собственную авторизацию Wrangler. Этот вариант проверен на Free. Не нужно переносить токен Cloudflare между компьютерами.

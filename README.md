@@ -64,7 +64,7 @@ ChatGPT -> существующий TS Worker /mcp (OAuth + Garmin API)
 
 Стоимость: только Free, 10 мс CPU/вызов, проверка фактического Python/WASM времени обязательна. Подробные лимиты и источники в INSTRUCTIONS.md.
 
-Тестовый staging: `make stage-worker` (или `uv run --frozen python deploy/cloudflare/stage_private.py`), затем из `.worker-stage` — `uv sync --frozen`, `uv run --frozen pywrangler --help` и `uv run --frozen pywrangler dev --local --ip 127.0.0.1 --port 8797`. Данные только синтетические. Локальный эмулятор на облачной машине заблокирован системной ошибкой uv_interface_addresses; установка pywrangler, dry-run сборка и Python unit/contract tests успешны. Не считать runtime проверенным до реального теста.
+Тестовый staging: `make stage-worker` (или `uv run --frozen python deploy/cloudflare/stage_private.py`), затем из `.worker-stage` — `uv sync --frozen`, `uv run --frozen pywrangler --help` и `uv run --frozen pywrangler dev --local --ip 127.0.0.1 --port 8797`. Данные только синтетические. Локальный эмулятор на облачной машине заблокирован системной ошибкой uv_interface_addresses; установка pywrangler, dry-run сборка и Python unit/contract tests успешны. Сквозная проверка в Cloudflare выполнена: `garmin_report(days=7)` вернул `processingBackend=python`, 7 строк, пустые `failed` и `optionalFailed`. При расхождении или ошибке остаётся проверенный TypeScript-резерв. Пример результата не содержит персональных данных.
 
 Публикация **только по отдельному согласованию** после проверки сборки, аккаунта, Free тарифа и отсутствия публичных маршрутов. Конфигурация закрытого Worker: workers_dev=false, preview_urls=false, нет routes, наблюдаемость выключена. Команды Windows PowerShell, из корня Python-копии:
 
